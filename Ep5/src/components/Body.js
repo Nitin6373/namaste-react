@@ -62,7 +62,7 @@ const Body = () => {
     */
 
     useEffect(() => {
-        console.log("UseEffect Called");
+        // console.log("UseEffect Called");
         fetchData()
     }, [])
 
@@ -71,23 +71,25 @@ const Body = () => {
     const FinalList = apidata?.filter(res => res.title.toLowerCase().includes(txt.toLowerCase()))
 
     const fetchData = async () => {
-        const data = await fetch("https://dummyjson.com/products")
-
-        const json = await data.json()
-        // console.log(json);
-
-        // setTimeout(() => {
-        setApidata(json?.products)
-        // }, 2000);
+        try{
+            const data = await fetch("https://dummyjson.com/products")
+            const json = await data.json()
+            // console.log(json);
+            // setTimeout(() => {
+            setApidata(json?.products)
+            // }, 2000);
+        }catch(err){
+            console.log(err)
+        }
     }
 
     console.log("Rendered")
-    return <main>
+    return <div className="bodyCont">
         <div className="search">
             <input type="text" name="txtBox" onChange={(e) => setText(e.target.value)} placeholder="Enter Here" value={txt} />
-            <button>
+            {/* <button>
                 Search
-            </button>
+            </button> */}
             {/* <button onClick={() => {
                 setListofRes(ListofRes.filter(res => (
                     res.avgRating > 4
@@ -135,7 +137,7 @@ const Body = () => {
             ))}
         </div> */}
 
-    </main>
+    </div>
 }
 
 export default Body
