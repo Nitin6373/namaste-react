@@ -1,31 +1,37 @@
 
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { LOGO_URL } from "../utils/constants"
 import { Link } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
+import { UserContext } from "../utils/UserContext";
 
 const Header = () => {
     // let btnLogin = "Login"
     // Try To build a button which toggles it's text between login and logout
 
     const [btnState, setbtnState] = useState("Login")
+    const onlineStatus = useOnlineStatus()
+    const {loggedIn} = useContext(UserContext)
 
-    console.log('Header Rendered');
+    // console.log('Header Rendered');
     useEffect(() => {
-        console.log('UseEffect');
+        // console.log('UseEffect');
     }, [btnState])
-    return <nav>
+    return <nav className="flex justify-around items-center border-2 border-solid p-5">
+
         <div className="logo">
-            <img height={100} src={LOGO_URL} alt="" />
+            <img className="h-20 rounded-sm border" src={LOGO_URL} alt="" />
         </div>
         <div className="navlist">
-            <ul>
-                <li>
+            <ul className="flex items-center gap-5">
+                <span className="text-2xl">{(onlineStatus) ? "🚀" : "🤡"}</span>
+                <li className="list-none rounded-lg text-2xl p-3 border-2 border-solid">
                     <Link to={"/"}>
                         Home
                     </Link>
                 </li>
-                {/* <li>Cart</li> */}
-                <li>
+                {/* <li className="list-none text-2xl p-3 border-2 border-solid">Cart</li> */}
+                <li className="list-none rounded-lg text-2xl p-3 border-2 border-solid">
                     {/* Never Use Noraml Anchor Tag for Navigating between different pages in React */}
                     {/* Cause it always Reloads the Whole Page. */}
                     {/* <a href="/about">
@@ -35,12 +41,12 @@ const Header = () => {
                         About Us
                     </Link>
                 </li>
-                <li>
+                <li className="list-none rounded-lg text-2xl p-3 border-2 border-solid">
                     <Link to={"/contact"}>
                         Contact Us
                     </Link>
                 </li>
-                <button onClick={() => {
+                <button className="border rounded-lg cursor-pointer p-3 px-5 text-2xl border-solid" onClick={() => {
                     // btnLogin = btnLogin === "Login" ? "Logout" : "Login"
                     // console.log(btnLogin)
 
@@ -53,6 +59,10 @@ const Header = () => {
                     setbtnState(btnState === "Login" ? "Logout" : "Login")
 
                 }}>{btnState}</button>
+
+                <li>
+                    User : {loggedIn}
+                </li>
             </ul>
         </div>
     </nav>

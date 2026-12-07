@@ -118,3 +118,38 @@ export const resObj =
             "menuUrl": "/restaurant/res_005"
         }
     ]
+
+    export const categoryMock = [
+  {
+    "id": 1,
+    "category": "Smartphones",
+    "products": [
+      {
+        "id": 101,
+        "name": "iPhone 15",
+        "price": 799
+      },
+      {
+        "id": 102,
+        "name": "Samsung Galaxy S24",
+        "price": 699
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "category": "Laptops",
+    "products": [
+      {
+        "id": 201,
+        "name": "MacBook Pro",
+        "price": 1999
+      },
+      {
+        "id": 202,
+        "name": "Dell XPS",
+        "price": 1499
+      }
+    ]
+  }
+]

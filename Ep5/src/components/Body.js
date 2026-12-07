@@ -1,7 +1,9 @@
 import Card from "./Card"
 import { resObj } from "../utils/mockData"
-import { useEffect, useState } from "react"
-import { ResCard } from "./Pro"
+import { useContext, useEffect, useState } from "react"
+import { InStockCard, ResCard } from "./Pro"
+import useOnlineStatus from "../utils/useOnlineStatus"
+import { UserContext } from "../utils/UserContext"
 
 
 
@@ -70,23 +72,30 @@ const Body = () => {
     const [txt, setText] = useState("")
     const FinalList = apidata?.filter(res => res.title.toLowerCase().includes(txt.toLowerCase()))
 
+    console.log(FinalList);
+
     const fetchData = async () => {
-        try{
+        try {
             const data = await fetch("https://dummyjson.com/products")
             const json = await data.json()
             // console.log(json);
             // setTimeout(() => {
             setApidata(json?.products)
             // }, 2000);
-        }catch(err){
+        } catch (err) {
             console.log(err)
         }
     }
 
     console.log("Rendered")
+
+    const onlineStatus = useOnlineStatus()
+    if (!onlineStatus) return <h1>Looks Like you're offline!!</h1>
+
+    const { loggedIn, setContext } = useContext(UserContext)
     return <div className="bodyCont">
-        <div className="search">
-            <input type="text" name="txtBox" onChange={(e) => setText(e.target.value)} placeholder="Enter Here" value={txt} />
+        <div className="search w-[45vw] h-16 m-auto my-3 py-0 px-2.5 gap-2.5 flex items-center">
+            <input type="text" className="w-[70%] border text-2xl p-5 rounded-xl" name="txtBox" onChange={(e) => setText(e.target.value)} placeholder="Enter Here" value={txt} />
             {/* <button>
                 Search
             </button> */}
@@ -95,13 +104,17 @@ const Body = () => {
                     res.avgRating > 4
                 )))
             }}>Filter</button> */}
+
+            <input type="text" name="txtBoxContext" value={loggedIn} onChange={(e) => setContext(e.target.value)} />
         </div>
-        <h1>Product Card</h1>
-        <div className="res-container">
+        <h1 className="mx-5 font-bold text-2xl">Product Card</h1>
+        <div className="res-container border flex gap-10  items-center p-5 flex-wrap">
 
             {
                 FinalList ?
                     FinalList.map(resData => {
+                        if (resData.rating >= 4)
+                            return <div key={resData.id}>{InStockCard(ResCard)({ resData })}</div>
                         return <ResCard key={resData.id} resData={resData} />
                     })
                     : <div className="loading">
