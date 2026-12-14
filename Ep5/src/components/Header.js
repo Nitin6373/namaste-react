@@ -4,6 +4,7 @@ import { LOGO_URL } from "../utils/constants"
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import { UserContext } from "../utils/UserContext";
+import { useSelector } from "react-redux";
 
 const Header = () => {
     // let btnLogin = "Login"
@@ -12,6 +13,10 @@ const Header = () => {
     const [btnState, setbtnState] = useState("Login")
     const onlineStatus = useOnlineStatus()
     const {loggedIn} = useContext(UserContext)
+
+    // Subscribing To the Store
+    const cartItem = useSelector((state)=>state.cart.Items)
+    // console.log(cartItem);
 
     // console.log('Header Rendered');
     useEffect(() => {
@@ -46,7 +51,7 @@ const Header = () => {
                         Contact Us
                     </Link>
                 </li>
-                <button className="border rounded-lg cursor-pointer p-3 px-5 text-2xl border-solid" onClick={() => {
+                <button className="border rounded-lg cursor-pointer p-3 px-5 text-2xl border-solid" name={btnState} onClick={() => {
                     // btnLogin = btnLogin === "Login" ? "Logout" : "Login"
                     // console.log(btnLogin)
 
@@ -60,8 +65,11 @@ const Header = () => {
 
                 }}>{btnState}</button>
 
-                <li>
+                <li className="border p-3 rounded-sm">
                     User : {loggedIn}
+                </li>
+                <li className="border p-3 rounded-sm" >
+                    Cart : {cartItem.length}
                 </li>
             </ul>
         </div>

@@ -4,7 +4,7 @@ import { UserContext } from "../utils/UserContext";
 
 export const ResCard = ({ resData }) => {
     const {loggedIn} = useContext(UserContext)
-    return <Link to={"/res/" + resData.id} className="res-card p-5 w-62.5 h-80 border flex-col  gap-2 flex">
+    return <Link data-testid={"resCard"} to={"/res/" + resData.id} aria-label={resData.brand} className="res-card p-5 w-62.5 h-80 border flex-col  gap-2 flex">
         <h2>{resData.brand || "Something New"}</h2>
         <div className="image">
             <img className="w-35" src={resData.images[0]} alt="" />

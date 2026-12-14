@@ -63,7 +63,7 @@ export const ResMenu = () => {
     return (
         <div className="menuCont border p-5">
             {
-                product ? <div className="product card p-5 w-62.5 h-80 border flex-col  gap-2 flex">
+                product ? <div data-testid={product.brand} className="product card p-5 w-62.5 h-80 border flex-col  gap-2 flex">
                     <h1>{product.title}</h1>
                     <h2>Photos</h2>
                     <div className="imgCont">

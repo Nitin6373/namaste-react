@@ -72,7 +72,7 @@ const Body = () => {
     const [txt, setText] = useState("")
     const FinalList = apidata?.filter(res => res.title.toLowerCase().includes(txt.toLowerCase()))
 
-    console.log(FinalList);
+    // console.log(FinalList);
 
     const fetchData = async () => {
         try {
@@ -87,7 +87,7 @@ const Body = () => {
         }
     }
 
-    console.log("Rendered")
+    // console.log("Rendered")
 
     const onlineStatus = useOnlineStatus()
     if (!onlineStatus) return <h1>Looks Like you're offline!!</h1>
@@ -95,7 +95,7 @@ const Body = () => {
     const { loggedIn, setContext } = useContext(UserContext)
     return <div className="bodyCont">
         <div className="search w-[45vw] h-16 m-auto my-3 py-0 px-2.5 gap-2.5 flex items-center">
-            <input type="text" className="w-[70%] border text-2xl p-5 rounded-xl" name="txtBox" onChange={(e) => setText(e.target.value)} placeholder="Enter Here" value={txt} />
+            <input type="text" aria-label="searchBox" className="w-[70%] border text-2xl p-5 rounded-xl" name="txtBox" onChange={(e) => setText(e.target.value)} placeholder="Enter Here" value={txt} />
             {/* <button>
                 Search
             </button> */}

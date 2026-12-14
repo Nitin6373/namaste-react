@@ -7,15 +7,29 @@
   "type": "module",
   "scripts": {
     "test": "jest",
+    "watch-test":"jest --watch",
     "start": "parcel index.html",
     "build": "parcel build index.html"
   },
   "dependencies": {
+    "@babel/preset-react": "^8.1.5",
+    "@reduxjs/toolkit": "^2.16.0",
     "@tailwindcss/postcss": "^4.3.5",
     "parcel": "^2.16.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
     "react-router-dom": "^6.30.6",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2"
   }
 }
