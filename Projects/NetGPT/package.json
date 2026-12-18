@@ -1,0 +1,33 @@
+{
+  "name": "netgpt",
+  "version": "1.0.0",
+  "description": "React Project",
+  "license": "ISC",
+  "author": "Nitin",
+  "type": "module",
+  "@parcel/resolver-default": {
+    "packageExports": true
+  },
+  "scripts": {
+    "test": "jest",
+    "start": "parcel index.html",
+    "build": "parcel build index.html",
+    "test:watch": "jest --watch"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "firebase": "^13.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.7",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
+  }
+}
