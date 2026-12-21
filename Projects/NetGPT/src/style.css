@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+* {
+    box-sizing: border-box;
+    /* overflow: hidden; */
+}
+
+/* Hide scrollbars on the document and all child containers */
+html,
+body,
+* {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox and modern Chromium/Safari */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera, Edge */
+}

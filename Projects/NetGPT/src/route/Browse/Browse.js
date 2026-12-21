@@ -1,15 +1,18 @@
-import { useSelector } from "react-redux"
+
 import { Header } from "../../components/Header"
+import { MainContainer } from "../../components/MainContainer"
+import { SecondaryContainer } from "../../components/SecondaryContainer"
+import { useFetchMovies } from "../../hooks/useFetchMovie"
 
 export const Browse = () => {
-    const user = useSelector(store => store.user)
-    // console.log(selector);
+    useFetchMovies()
     return (
         <div className="browse">
             <Header />
-            {
-                user && <img src={user.photoURL} alt="pp of user" />
-            }
+            <div className="blackback absolute w-screen aspect-video bg-black/30">
+            </div>
+            <MainContainer />
+            <SecondaryContainer />
         </div>
     )
 }
