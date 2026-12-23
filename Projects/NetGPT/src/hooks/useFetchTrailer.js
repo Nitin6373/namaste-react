@@ -4,7 +4,7 @@ import { addTrailer } from "../utils/movieSlice"
 import { useEffect } from "react"
 
 export const useFetchTrailer = (movieId) => {
-    console.log(movieId);
+    // console.log(movieId);
     const dispatch = useDispatch()
     const getTrailer = async () => {
         const res = await fetch(`https://api.themoviedb.org/3/movie/${movieId}/videos`, API_OPTIONS)

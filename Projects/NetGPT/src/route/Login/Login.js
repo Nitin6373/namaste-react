@@ -24,7 +24,7 @@ export const Login = () => {
         setErrMsg(err)
         if (err) return;
 
-        console.log('Valid');
+        // console.log('Valid');
 
         if (isSignIn) {
             // Authentication can be connected here later.
@@ -32,7 +32,7 @@ export const Login = () => {
                 .then((userCredential) => {
                     // Signed in 
                     const user = userCredential.user;
-                    console.log(user);
+                    // console.log(user);
                     // ...
                 })
                 .catch((error) => {
@@ -40,7 +40,7 @@ export const Login = () => {
                     const errorMessage = error.message;
                     setErrMsg(errorMessage)
                 });
-            console.log("Sign-in form validated", email.current.value);
+            // console.log("Sign-in form validated", email.current.value);
         } else {
             // Account creation can be connected here later.
             createUserWithEmailAndPassword(auth, email.current.value, password.current.value)

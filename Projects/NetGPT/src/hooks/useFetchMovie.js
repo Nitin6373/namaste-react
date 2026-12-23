@@ -10,7 +10,7 @@ export const useFetchMovies = () => {
         try {
             const res = await fetch('https://api.themoviedb.org/3/movie/now_playing?page=1', API_OPTIONS)
             const json = await res.json()
-            console.log(json.results);
+            // console.log(json.results);
             // console.log("Data");
             dispatch(addMovie(json.results))
         } catch (err) {
