@@ -1,10 +1,11 @@
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { API_OPTIONS } from "../utils/constants"
 import { addMovie } from "../utils/movieSlice"
 import { useEffect } from "react"
 
 export const useFetchMovies = () => {
     const dispatch = useDispatch()
+    const nowPlaying = useSelector(store => store.movies.nowPlaying)
     const getNowPlayingMovies = async () => {
         // console.log("Work");
         try {
@@ -19,6 +20,7 @@ export const useFetchMovies = () => {
     }
 
     useEffect(() => {
+        if(!nowPlaying)
         getNowPlayingMovies()
     }, [])
 }

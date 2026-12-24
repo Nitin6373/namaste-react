@@ -12,7 +12,7 @@ export const Browse = () => {
     return (
         <div className="browse">
             <Header />
-            <div className="blackback absolute w-screen aspect-video bg-black/30">
+            <div className="blackback absolute w-screen -z-10 aspect-video bg-black/30">
             </div>
             {isGptPage ? <GptSearch />
                 : <>
