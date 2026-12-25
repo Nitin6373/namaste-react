@@ -1,24 +1,39 @@
 import logo from './logo.svg';
 import './App.css';
+import Body from './components/Body';
+import Header from './components/Header';
+import { Provider } from 'react-redux';
+import appStore from "./utils/appStore"
+import { WatchPage } from './routes/watch/WatchPage';
+import { RouterProvider } from 'react-router-dom';
+import MainCont from "./components/MainCont";
+import { createBrowserRouter } from "react-router-dom";
+
+const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <Body />,
+    children: [
+      {
+        path: "/",
+        element: <MainCont />
+      },
+      {
+        path: "/watch",
+        element: <WatchPage />
+      }
+    ]
+  }
+])
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Provider store={appStore}>
+      <div className="App">
+        <Header />
+        <RouterProvider router={appRouter} />
+      </div>
+    </Provider>
   );
 }
 
