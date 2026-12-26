@@ -1,8 +1,9 @@
 import { useDispatch, useSelector } from "react-redux"
-import { Hamburger_Url, search_btn_url, user_icon_url, Youtube_Logo_Url, YOUTUBE_SUGGESTION_API } from "../utils/constants"
+import { Hamburger_Url, search_btn_url, user_icon_url, Youtube_Logo_Url, YOUTUBE_SEARCH_API, YOUTUBE_SUGGESTION_API } from "../utils/constants"
 import { toggleMenu } from "../utils/appSlice"
 import { useEffect, useState } from "react"
 import { cacheResult } from "../utils/suggestionSlice"
+import { addYoutubeVideos } from "../utils/videoSlice"
 
 
 const Header = () => {
@@ -13,6 +14,15 @@ const Header = () => {
     const suggestCache = useSelector(store => store.suggest)
     const handleHamburgerClick = () => {
         dispatch(toggleMenu())
+    }
+    const handleSuggestionClick = async (suggestionQuery)=>{
+        // console.log(suggestionQuery);
+        setSearchBox(suggestionQuery)
+        setShowSuggestion(false)
+        const res = await fetch(YOUTUBE_SEARCH_API + "?part=snippet&type=video&q=" + suggestionQuery + "&maxResults=50&key=" + process.env.REACT_APP_YOUTUBE_API_KEY)
+        const data = await res.json();
+        // console.log(data);
+        dispatch(addYoutubeVideos(data))
     }
     const getSuggestion = async () => {
         if (searchBox) {
@@ -29,8 +39,8 @@ const Header = () => {
         // but if the difference of time between two key stroke is less then 200ms then decline it.
         const timer = setTimeout(() => {
             if (suggestCache[searchBox]) {
-                console.log('used cache');
-                setSuggestion(suggestCache[searchBox ])
+                // console.log('used cache');
+                setSuggestion(suggestCache[searchBox])
             } else {
                 getSuggestion()
             }
@@ -61,7 +71,7 @@ const Header = () => {
                             <ul className="">
                                 {
                                     suggestion.map(item => (
-                                        <li key={item} className="bg-white hover:bg-gray-300 border-gray-500 border py-3 w-[44%] rounded-lg mb-1 mx-auto shadow-lg px-5">🔍 {item}</li>
+                                        <li key={item} onMouseDown={() => handleSuggestionClick(item)} className="bg-white hover:bg-gray-300 border-gray-500 border py-3 w-[44%] rounded-lg mb-1 cursor-pointer mx-auto shadow-lg px-5">🔍 {item}</li>
                                     ))
                                 }
                             </ul>
